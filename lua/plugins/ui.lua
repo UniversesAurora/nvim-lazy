@@ -1,15 +1,4 @@
 return {
-  -- {
-  --   "folke/noice.nvim",
-  --   opts = {
-  --     routes = {
-  --       -- { filter = { event = "notify", find = "ping" }, opts = { skip = true } },
-  --       -- { filter = { event = "notify", find = "pong" }, opts = { skip = true } },
-  --       -- { filter = { find = "completion request failed" }, opts = { skip = true } },
-  --       -- { filter = { find = "%[codeium/codeium%] %}" }, opts = { skip = true } },
-  --     },
-  --   },
-  -- },
   {
     "sitiom/nvim-numbertoggle",
   },
@@ -19,10 +8,7 @@ return {
   {
     "lukas-reineke/indent-blankline.nvim",
     main = "ibl",
-    ---@module "ibl"
-    ---@type ibl.config
-    opts = {},
-    config = function(_, opts)
+    opts = function(_, opts)
       local highlight = {
         "RainbowRed",
         "RainbowYellow",
@@ -33,9 +19,7 @@ return {
         "RainbowCyan",
       }
 
-      local hooks = require "ibl.hooks"
-      -- create the highlight groups in the highlight setup hook, so they are reset
-      -- every time the colorscheme changes
+      local hooks = require("ibl.hooks")
       hooks.register(hooks.type.HIGHLIGHT_SETUP, function()
         vim.api.nvim_set_hl(0, "RainbowRed", { fg = "#E06C75" })
         vim.api.nvim_set_hl(0, "RainbowYellow", { fg = "#E5C07B" })
@@ -46,23 +30,17 @@ return {
         vim.api.nvim_set_hl(0, "RainbowCyan", { fg = "#56B6C2" })
       end)
 
-      require("ibl").setup {
-        indent = {
-          highlight = highlight,
-        },
-        whitespace = {
-          highlight = {
-            "CursorColumn",
-            "Whitespace",
-          },
-          remove_blankline_trail = false,
-        },
-        scope = {
-          enabled = false,
-          -- show_start = true,
-          -- show_end = true,
-        },
-      }
+      opts.indent = vim.tbl_deep_extend("force", opts.indent or {}, {
+        highlight = highlight,
+      })
+      opts.whitespace = vim.tbl_deep_extend("force", opts.whitespace or {}, {
+        highlight = { "CursorColumn", "Whitespace" },
+        remove_blankline_trail = false,
+      })
+      opts.scope = vim.tbl_deep_extend("force", opts.scope or {}, {
+        enabled = false,
+      })
+      return opts
     end,
   },
   {

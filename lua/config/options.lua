@@ -2,8 +2,10 @@
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
 -- Add any additional options here
 
--- Open this comment in powershell
--- LazyVim.terminal.setup("pwsh")
+-- Use PowerShell 7 on Windows only (safe across Linux/macOS)
+if vim.fn.has("win32") == 1 then
+  LazyVim.terminal.setup("pwsh")
+end
 
 -- Disable all animations globally
 vim.g.snacks_animate = false
